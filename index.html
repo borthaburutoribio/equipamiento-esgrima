@@ -3,154 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La valija de Toribio · Equipo de esgrima traído de Italia</title>
-<meta name="description" content="Uniformes FIE, guantes, pasantes y repuestos Allstar para espada, florete y sable. Los compro en Italia y te los traigo en febrero. Precios en dólares.">
-<meta property="og:title" content="La valija de Toribio">
-<meta property="og:description" content="Equipo de esgrima Allstar traído de Italia. Pedís ahora, te lo traigo en febrero.">
-<meta property="og:image" content="assets/greek-epee-fencers-the-bout-between-agapitos.jpg">
+<title>Equipamiento de esgrima · Catálogo y precios</title>
+<meta name="description" content="Petos, protectores, guantes, medias, pasantes y repuestos Allstar originales para espada, florete y sable. Precios en dólares, pedidos por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir al catálogo</a>
 
 <header class="bar">
-  <a class="wordmark" href="#top">La valija de Toribio</a>
-  <nav aria-label="Secciones">
-    <a href="#catalogo">Catálogo</a>
-    <a href="#como">Cómo funciona</a>
-    <a href="#preguntas">Preguntas</a>
-  </nav>
-  <button class="bag-btn" type="button" data-open-bag aria-controls="valija">Mi valija <span class="bag-count" data-count>0</span></button>
+  <div class="wrap bar-in">
+    <a class="wordmark" href="#top">Equipamiento de esgrima</a>
+    <button class="cart-btn" type="button" data-open-cart aria-controls="pedido">Pedido <span class="count" data-count>0</span></button>
+  </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <img class="hero-img" src="assets/greek-epee-fencers-the-bout-between-agapitos.jpg" alt="Dos tiradores de espada en pleno asalto sobre la pista" width="1920" height="1474">
-    <div class="hero-band">
-      <div class="hero-inner">
-        <h1>La valija de Toribio</h1>
-        <p class="hero-lead">Equipo de esgrima Allstar comprado en Italia. Lo pedís ahora y te lo traigo en mi valija en febrero.</p>
-        <div class="hero-foot">
-          <a class="btn" href="#catalogo">Ver el catálogo</a>
-          <p class="flight"><span>Torino → Buenos Aires</span> <span>8 de febrero de 2027</span> <span data-countdown></span></p>
-        </div>
-      </div>
-    </div>
+  <section class="intro wrap">
+    <h1>Catálogo y precios</h1>
+    <p class="lead">Productos Allstar originales y nuevos, para espada, florete y sable. Se piden por encargo y se entregan en Buenos Aires a partir de febrero de 2027.</p>
+    <dl class="facts">
+      <div><dt>Precios</dt><dd>En dólares</dd></div>
+      <div><dt>Pedidos</dt><dd>Por WhatsApp</dd></div>
+      <div><dt>Entrega</dt><dd>Buenos Aires, febrero 2027</dd></div>
+    </dl>
   </section>
 
-  <section class="catalog" id="catalogo" aria-labelledby="cat-h">
+  <section class="catalog wrap" id="catalogo" aria-labelledby="cat-h">
     <div class="catalog-head">
-      <h2 id="cat-h">Lo que entra en la valija</h2>
-      <p>Uniformes, guantes, cables y repuestos para las tres armas. Todo liviano, todo original Allstar. Elegí tu arma:</p>
-      <div class="weapon-filter" role="group" aria-label="Filtrar por arma">
-        <button type="button" class="chip is-on" data-arma="">Las tres</button>
-        <button type="button" class="chip" data-arma="e">Espada</button>
-        <button type="button" class="chip" data-arma="f">Florete</button>
-        <button type="button" class="chip" data-arma="s">Sable</button>
+      <h2 id="cat-h">Productos</h2>
+      <div class="filter" role="group" aria-label="Filtrar por arma">
+        <button type="button" class="chip is-on" data-arma="" aria-pressed="true">Todas</button>
+        <button type="button" class="chip" data-arma="e" aria-pressed="false">Espada</button>
+        <button type="button" class="chip" data-arma="f" aria-pressed="false">Florete</button>
+        <button type="button" class="chip" data-arma="s" aria-pressed="false">Sable</button>
       </div>
     </div>
     <div data-catalog></div>
-    <noscript><p class="noscript">El catálogo necesita JavaScript. Escribime por WhatsApp al 11 2895-0748 y te paso la lista.</p></noscript>
-    <aside class="other">
-      <h3>¿Buscás algo que no está?</h3>
-      <p>Si entra en la valija, lo busco. Hojas, caretas o algo puntual: preguntame y te digo si puedo traerlo y a cuánto.</p>
-      <a class="btn btn-ink" href="https://wa.me/5491128950748?text=Hola%20Toribio!%20Busco%20algo%20que%20no%20est%C3%A1%20en%20la%20valija%3A%20" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
-    </aside>
+    <noscript><p>El catálogo necesita JavaScript. Escribí por WhatsApp al 11 2895-0748 para recibir la lista.</p></noscript>
+    <div class="other">
+      <p><strong>¿Necesitás otro producto?</strong> Se puede consultar por encargo.</p>
+      <a class="btn btn-line" href="https://wa.me/5491128950748?text=Hola!%20Quer%C3%ADa%20consultar%20por%20un%20producto%20que%20no%20est%C3%A1%20en%20el%20cat%C3%A1logo%3A%20" target="_blank" rel="noopener">Consultar</a>
+    </div>
   </section>
 
-  <section class="how" id="como" aria-labelledby="how-h">
-    <h2 id="how-h">Cómo funciona</h2>
-    <ol class="moments">
-      <li>
-        <h3>Armás tu valija</h3>
-        <p>Sumás lo que querés con tu talle y si sos diestro o zurdo. El pedido sale por WhatsApp, ya escrito.</p>
-        <img src="assets/greek-epee-fencers-dressing-up-for-the.jpg" alt="Un tirador ayuda a otro a ponerse la chaqueta" width="1920" height="1276" loading="lazy">
-      </li>
-      <li>
-        <h3>Te confirmo</h3>
-        <p>Te respondo yo, Toribio. Chequeamos talle, precio y cómo me pagás.</p>
-        <img src="assets/a-fencing-salute-by-the-epee-fencer.jpg" alt="Tirador de espada saludando antes del asalto" width="1920" height="2749" loading="lazy">
-      </li>
-      <li>
-        <h3>Lo compro en Italia</h3>
-        <p>Estoy entrenando en Torino en enero. Compro en la tienda oficial de Allstar en Italia, con factura.</p>
-        <img src="assets/torino-mole-antonelliana-02.jpg" alt="La cúpula de la Mole Antonelliana, en Torino" width="1920" height="1280" loading="lazy">
-      </li>
-      <li>
-        <h3>Vuelve conmigo</h3>
-        <p>Aterrizo el 8 de febrero y coordinamos la entrega.</p>
-        <img src="assets/parrying-in-epee-fencing-during-a-bout.jpg" alt="Parada en un asalto de espada en la sala" width="1920" height="1402" loading="lazy">
-      </li>
-    </ol>
-  </section>
-
-  <section class="faq" id="preguntas" aria-labelledby="faq-h">
-    <h2 id="faq-h">Preguntas</h2>
-    <div class="faq-list">
-      <details>
-        <summary>¿Es original?</summary>
-        <p>Sí. Todo es Allstar y lo compro en la tienda que representa a Allstar en Italia, en Milán. Te llega nuevo, con su etiqueta.</p>
-      </details>
-      <details>
-        <summary>¿Qué talle pido?</summary>
-        <p>Allstar usa talles europeos (44, 46, 48…). Si no sabés el tuyo, poné tu altura y tu peso en el campo del talle y lo vemos juntos antes de comprar.</p>
-      </details>
-      <details>
-        <summary>¿FIE o 350N?</summary>
-        <p>Para torneos internacionales y la mayoría de los nacionales piden FIE 800N. El 350N alcanza para entrenar y para torneos que no lo exigen. Si dudás, preguntame.</p>
-      </details>
-      <details>
-        <summary>¿Por qué no hay caretas ni hojas?</summary>
-        <p>Pesan y ocupan mucho lugar en la valija. Si necesitás una sí o sí, escribime y vemos.</p>
-      </details>
-      <details>
-        <summary>¿Cómo pago?</summary>
-        <p>Lo arreglamos por WhatsApp cuando te confirmo el pedido. Los precios están en dólares.</p>
-      </details>
-      <details>
-        <summary>¿Hasta cuándo puedo pedir?</summary>
-        <p>Mientras más temprano, mejor: así me aseguro de que haya stock de tu talle. Vuelvo el 8 de febrero.</p>
-      </details>
+  <section class="info wrap" id="condiciones" aria-labelledby="info-h">
+    <h2 id="info-h">Condiciones</h2>
+    <div class="info-grid">
+      <div>
+        <h3>Cómo pedir</h3>
+        <p>Agregá los productos al pedido con talle y mano, y envialo por WhatsApp. Se confirma disponibilidad y precio final por ese medio.</p>
+      </div>
+      <div>
+        <h3>Talles</h3>
+        <p>Allstar usa talles europeos. Si no sabés el tuyo, indicá altura y peso en el campo de talle y se confirma antes de la compra.</p>
+      </div>
+      <div>
+        <h3>Pago</h3>
+        <p>Se coordina al confirmar el pedido. Los precios están expresados en dólares; el valor en pesos es solo de referencia.</p>
+      </div>
+      <div>
+        <h3>Entrega</h3>
+        <p>En Buenos Aires, a partir de febrero de 2027. Todos los productos son nuevos, en su empaque original.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p class="foot-name">La valija de Toribio</p>
-  <div class="foot-cols">
-    <p>Soy Toribio, espadista. Entreno en Torino en enero y febrero de 2027 y vuelvo con lo que me encarguen.</p>
+  <div class="wrap foot-in">
+    <p>Equipamiento de esgrima</p>
     <p><a href="https://wa.me/5491128950748" target="_blank" rel="noopener">WhatsApp 11 2895-0748</a></p>
-    <p class="credits">Fotos de producto: Allstar. Fotos de esgrima: George E. Koronaios (CC BY-SA 4.0). Mole Antonelliana: Gianni Careddu (CC BY-SA 4.0). Vía Wikimedia Commons.</p>
+    <p class="muted">Imágenes de producto: Allstar.</p>
   </div>
 </footer>
 
-<div class="bagbar" data-bagbar hidden>
-  <button type="button" data-open-bag aria-controls="valija"><span data-bagbar-text>Mi valija</span><strong data-bagbar-total></strong></button>
+<div class="cartbar" data-cartbar hidden>
+  <button type="button" data-open-cart aria-controls="pedido"><span data-cartbar-text>Pedido</span><strong data-cartbar-total></strong></button>
 </div>
 
 <div class="scrim" data-scrim hidden></div>
-<aside class="bag" id="valija" aria-label="Mi valija" aria-hidden="true">
-  <div class="tag">
-    <div class="tag-top">
-      <h2>Mi valija</h2>
-      <button type="button" class="close" data-close-bag aria-label="Cerrar">Cerrar</button>
-    </div>
-    <p class="tag-route"><span>TRN → EZE</span><span>8 FEB 2027</span></p>
-    <ul class="bag-items" data-items></ul>
-    <p class="bag-empty" data-empty>Todavía está vacía. Sumá algo del catálogo.</p>
-    <div class="bag-total">
-      <p>Total</p>
-      <p><strong data-total>US$ 0</strong><span data-total-ars></span></p>
-    </div>
-    <label class="field">Tu nombre
-      <input type="text" data-name autocomplete="name" placeholder="Para saber quién me escribe">
-    </label>
-    <a class="btn btn-wide" data-send href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    <p class="bag-note">Se abre WhatsApp con el pedido escrito. Nada se cobra acá.</p>
+<aside class="cart" id="pedido" aria-label="Pedido" aria-hidden="true">
+  <div class="cart-top">
+    <h2>Pedido</h2>
+    <button type="button" class="close" data-close-cart>Cerrar</button>
   </div>
+  <ul class="cart-items" data-items></ul>
+  <p class="cart-empty" data-empty>No agregaste productos.</p>
+  <div class="cart-total">
+    <p>Total</p>
+    <p><strong data-total>US$ 0</strong><span data-total-ars></span></p>
+  </div>
+  <label class="field">Nombre
+    <input type="text" data-name autocomplete="name">
+  </label>
+  <a class="btn btn-wide" data-send href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+  <p class="cart-note">Se abre WhatsApp con el pedido escrito. No se cobra nada en este sitio.</p>
 </aside>
 
 <script src="productos.js"></script>
