@@ -12,6 +12,8 @@ window.TIENDA = {
 window.CATEGORIAS = [
   "Armas completas",
   "Hojas",
+  "Uniformes",
+  "Chaquetillas eléctricas",
   "Cazoletas y empuñaduras",
   "Pasantes y cables",
   "Puntas y repuestos",
@@ -43,6 +45,27 @@ window.PRODUCTOS = [
   { id: "hoja-florete-bf", cat: "Hojas", marca: "BF", nombre: "Hoja de florete FIE maraging BF", eur: 153.8, arma: "f", img: "hoja-florete-bf", opc: [], txt: "Maraging homologada FIE, con punta." },
   { id: "hoja-sable-allstar", cat: "Hojas", marca: "Allstar", nombre: "Hoja de sable", eur: 42, arma: "s", img: "hoja-sable-allstar", opc: [], txt: "Hoja de sable estándar." },
   { id: "hoja-sable-bf", cat: "Hojas", marca: "BF", nombre: "Hoja de sable FIE maraging BF", eur: 158.7, arma: "s", img: "hoja-sable-bf", opc: [], txt: "Maraging homologada FIE." },
+
+  // Uniformes
+  { id: "chaqueta-lyon", cat: "Uniformes", marca: "Allstar", nombre: "Chaqueta 350N Lyon", eur: 78, arma: "efs", img: "chaqueta-lyon", opc: ["corte", "mano", "talle"], txt: "350N, para entrenar y torneos sin exigencia FIE." },
+  { id: "pantalon-lyon", cat: "Uniformes", marca: "Allstar", nombre: "Pantalón 350N Lyon", eur: 53, arma: "efs", img: "pantalon-lyon", opc: ["corte", "talle"], txt: "Par de la chaqueta Lyon." },
+  { id: "chaqueta-alpha", cat: "Uniformes", marca: "Allstar", nombre: "Chaqueta 350N Alpha", eur: 110, arma: "efs", img: "chaqueta-alpha", opc: ["corte", "mano", "talle"], txt: "350N elástica." },
+  { id: "pantalon-alpha", cat: "Uniformes", marca: "Allstar", nombre: "Pantalón 350N Alpha", eur: 76.7, arma: "efs", img: "pantalon-alpha", opc: ["corte", "talle"], txt: "Par de la chaqueta Alpha." },
+  { id: "chaqueta-ecostar", cat: "Uniformes", marca: "Allstar", nombre: "Chaqueta FIE 800N Ecostar", eur: 179, arma: "efs", img: "chaqueta-ecostar", opc: ["corte", "mano", "talle"], txt: "Homologada FIE." },
+  { id: "pantalon-ecostar", cat: "Uniformes", marca: "Allstar", nombre: "Pantalón FIE 800N Ecostar", eur: 119, arma: "efs", img: "pantalon-ecostar", opc: ["corte", "talle"], txt: "Homologado FIE." },
+  { id: "chaqueta-ecostar-ninos", cat: "Uniformes", marca: "Allstar", nombre: "Chaqueta FIE 800N Ecostar niños", eur: 161.1, arma: "efs", img: "chaqueta-ecostar-ninos", opc: ["corte", "mano", "talle"], txt: "Talles infantiles, homologada FIE." },
+  { id: "pantalon-ecostar-ninos", cat: "Uniformes", marca: "Allstar", nombre: "Pantalón FIE 800N Ecostar niños", eur: 107.1, arma: "efs", img: "pantalon-ecostar-ninos", opc: ["talle"], txt: "Talles infantiles, homologado FIE." },
+  { id: "chaqueta-pbt-stretchfit", cat: "Uniformes", marca: "PBT", nombre: "Chaqueta FIE 800N Stretchfit", eur: 185.42, arma: "efs", img: "chaqueta-pbt-stretchfit", opc: ["corte", "mano", "talle"], txt: "Tela elástica, homologada FIE." },
+  { id: "pantalon-pbt-stretchfit", cat: "Uniformes", marca: "PBT", nombre: "Pantalón FIE 800N Stretchfit", eur: 125.73, arma: "efs", img: "pantalon-pbt-stretchfit", opc: ["corte", "talle"], txt: "Par de la chaqueta Stretchfit." },
+  { id: "chaqueta-startex", cat: "Uniformes", marca: "Allstar", nombre: "Chaqueta FIE 800N Startex", eur: 309, arma: "efs", img: "chaqueta-startex", opc: ["corte", "mano", "talle"], txt: "Línea de competencia, tela elástica en todas direcciones." },
+  { id: "pantalon-startex", cat: "Uniformes", marca: "Allstar", nombre: "Pantalón FIE 800N Startex", eur: 209, arma: "efs", img: "pantalon-startex", opc: ["corte", "talle"], txt: "Par de la chaqueta Startex." },
+
+  // Chaquetillas eléctricas
+  { id: "lame-florete-pbt", cat: "Chaquetillas eléctricas", marca: "PBT", nombre: "Chaquetilla eléctrica de florete Inox", eur: 108, arma: "f", img: "lame-florete-pbt", opc: ["corte", "mano", "talle"], txt: "Acero inoxidable, lavable." },
+  { id: "lame-florete", cat: "Chaquetillas eléctricas", marca: "Allstar", nombre: "Chaquetilla eléctrica de florete Inox", eur: 139, arma: "f", img: "lame-florete", opc: ["corte", "mano", "talle"], txt: "Acero inoxidable, no se oxida con el sudor." },
+  { id: "lame-sable-pbt", cat: "Chaquetillas eléctricas", marca: "PBT", nombre: "Chaquetilla eléctrica de sable Inox", eur: 213.36, arma: "s", img: "lame-sable-pbt", opc: ["corte", "mano", "talle"], txt: "Con mangas, acero inoxidable, lavable." },
+  { id: "lame-sable", cat: "Chaquetillas eléctricas", marca: "Allstar", nombre: "Chaquetilla eléctrica de sable Inox", eur: 245, arma: "s", img: "lame-sable", opc: ["corte", "mano", "talle"], txt: "Con mangas, acero inoxidable." },
+  { id: "manguito-sable-pbt", cat: "Chaquetillas eléctricas", marca: "PBT", nombre: "Manguito eléctrico de sable Inox", eur: 17.9, arma: "s", img: "manguito-sable-pbt", opc: [], txt: "Manguito conductor para el guante de sable." },
 
   // Cazoletas y empuñaduras
   { id: "cazoleta-espada", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Cazoleta de espada", eur: 11, arma: "e", img: "cazoleta-espada", opc: [], txt: "Aluminio, medida reglamentaria." },

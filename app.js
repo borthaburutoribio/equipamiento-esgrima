@@ -15,10 +15,10 @@
   const cat = $("[data-catalog]");
   const opcHTML = (p) => {
     const out = [];
-    if (p.opc.includes("corte")) out.push(`<select aria-label="Corte" data-o="corte"><option>Hombre</option><option>Mujer</option></select>`);
+    if (p.opc.includes("corte")) out.push(`<select aria-label="Corte" data-o="corte">${/niños/.test(p.nombre) ? "<option>Nene</option><option>Nena</option>" : "<option>Hombre</option><option>Mujer</option>"}</select>`);
     if (p.opc.includes("grip")) out.push(`<select aria-label="Empuñadura" data-o="grip"><option value="empuñadura francesa">Francesa</option><option value="empuñadura anatómica">Anatómica</option></select>`);
     if (p.opc.includes("mano")) out.push(`<select aria-label="Mano" data-o="mano"><option>Diestro</option><option>Zurdo</option></select>`);
-    if (p.opc.includes("talle")) out.push(`<input type="text" aria-label="Talle" data-o="talle" placeholder="Talle (ej. ${/Guante/.test(p.nombre) ? "9" : /Medias|Protector/.test(p.nombre) ? "M" : "48"})">`);
+    if (p.opc.includes("talle")) out.push(`<input type="text" aria-label="Talle" data-o="talle" placeholder="Talle (ej. ${/niños/.test(p.nombre) ? "140" : /Guante/.test(p.nombre) ? "9" : /Medias|Protector/.test(p.nombre) ? "M" : "48"})">`);
     return out.join("");
   };
   for (const g of GRUPOS) {
