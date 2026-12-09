@@ -7,7 +7,10 @@
 
   const precio = (eur) => Math.ceil(eur * T.EUR_USD * (1 + T.MARGEN));
   const usd = (n) => "US$ " + n.toLocaleString("es-AR");
-  const ars = (n) => "$ " + (Math.round(n * T.ARS_USD / 100) * 100).toLocaleString("es-AR");
+  const eurTxt = (n) => "€ " + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const ganancia = (eur) => (precio(eur) - eur * T.EUR_USD) / T.EUR_USD; // en euros
+  const fieTag = (p) => p.fie === undefined ? "" : ` <span class="tag${p.fie ? " tag-fie" : ""}">${p.fie ? "FIE" : "No FIE"}</span>`;
+  const fieTxt = (p) => p.fie === undefined ? "" : p.fie ? " (FIE)" : " (no FIE)";
   const conMarca = (p) => p.nombre.includes(p.marca) ? p.nombre : p.nombre + " " + p.marca;
   const armasTxt = (a) => a.length === 3 ? "Espada, florete y sable" : [...a].map((k) => ARMAS[k]).join(" y ");
 
@@ -33,10 +36,10 @@
           <div class="item-img"><img src="img/${p.img}.jpg" alt="${conMarca(p)}" width="800" height="800" loading="lazy"></div>
           <div class="item-body">
             <p class="marca">${p.marca}</p>
-            <h4>${p.nombre}</h4>
+            <h4>${p.nombre}${fieTag(p)}</h4>
             <p class="armas">${armasTxt(p.arma)}</p>
             <p class="item-txt">${p.txt}</p>
-            <p class="price">${usd(precio(p.eur))} <span>${ars(precio(p.eur))}</span></p>
+            <p class="price">${usd(precio(p.eur))}${T.MOSTRAR_GANANCIA ? `<span class="gain">Costo ${eurTxt(p.eur)} · ganancia ${eurTxt(ganancia(p.eur))}</span>` : ""}</p>
             ${p.opc.length ? `<div class="opts">${opcHTML(p)}</div>` : ""}
             <button type="button" class="add" data-add>Agregar al pedido</button>
           </div>
@@ -87,7 +90,7 @@
   function mensaje() {
     const lines = cart.map((it) => {
       const p = prod(it.id);
-      return `• ${conMarca(p)}${it.det ? " (" + it.det + ")" : ""}: ${usd(precio(p.eur))}`;
+      return `• ${conMarca(p)}${fieTxt(p)}${it.det ? " (" + it.det + ")" : ""}: ${usd(precio(p.eur))}`;
     });
     const n = nameIn.value.trim();
     return `Hola! ${n ? "Soy " + n + ". " : ""}Quiero hacer este pedido:\n${lines.join("\n")}\nTotal: ${usd(total())}`;
@@ -97,12 +100,13 @@
   function render() {
     list.innerHTML = cart.map((it, i) => {
       const p = prod(it.id);
-      return `<li><span class="n">${p.nombre}${p.nombre.includes(p.marca) ? "" : ` <small>${p.marca}</small>`}</span><span class="p">${usd(precio(p.eur))}</span><span class="d">${it.det || armasTxt(p.arma)}</span><button type="button" class="rm" data-rm="${i}">Quitar</button></li>`;
+      return `<li><span class="n">${p.nombre}${fieTxt(p)}${p.nombre.includes(p.marca) ? "" : ` <small>${p.marca}</small>`}</span><span class="p">${usd(precio(p.eur))}</span><span class="d">${it.det || armasTxt(p.arma)}</span><button type="button" class="rm" data-rm="${i}">Quitar</button></li>`;
     }).join("");
     const tot = total();
     $("[data-empty]").hidden = cart.length > 0;
     $("[data-total]").textContent = usd(tot);
-    $("[data-total-ars]").textContent = tot ? "≈ " + ars(tot) + " (a $" + T.ARS_USD.toLocaleString("es-AR") + ")" : "";
+    const gan = cart.reduce((s, it) => s + ganancia(prod(it.id).eur), 0);
+    $("[data-total-ars]").textContent = T.MOSTRAR_GANANCIA && tot ? "Ganancia total " + eurTxt(gan) : "";
     $("[data-count]").textContent = cart.length;
     send.setAttribute("aria-disabled", cart.length ? "false" : "true");
     setHref();

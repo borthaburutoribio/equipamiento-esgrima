@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir al catálogo</a>
@@ -23,7 +23,10 @@
 <main id="top">
   <section class="catalog wrap" id="catalogo" aria-labelledby="cat-h">
     <div class="catalog-head">
-      <h1 id="cat-h">Catálogo y precios</h1>
+      <div class="title">
+        <h1 id="cat-h">Catálogo y precios</h1>
+        <p class="sub">Sumá productos a tu pedido y terminá la compra por WhatsApp.</p>
+      </div>
       <div class="filter" role="group" aria-label="Filtrar por arma">
         <button type="button" class="chip is-on" data-arma="" aria-pressed="true">Todas las armas</button>
         <button type="button" class="chip" data-arma="e" aria-pressed="false">Espada</button>
@@ -72,7 +75,7 @@
   <p class="cart-note">Se abre WhatsApp con el pedido escrito. No se cobra nada en este sitio.</p>
 </aside>
 
-<script src="productos.js"></script>
-<script src="app.js"></script>
+<script src="productos.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
