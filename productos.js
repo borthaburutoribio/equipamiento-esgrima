@@ -1,0 +1,96 @@
+// Catálogo de equipamiento de esgrima.
+// Precio en € = precio de lista en la tienda de cada marca (Allstar/BF: allstar.de · PBT: shop.pbtfencing.com), con IVA.
+// Para cambiar todos los precios: tocá EUR_USD (cotización) o MARGEN.
+window.TIENDA = {
+  EUR_USD: 1.13,      // dólares por euro
+  MARGEN: 0.10,       // 10% sobre el precio de lista
+  ARS_USD: 1630,      // pesos por dólar, solo para mostrar el equivalente
+  WHATSAPP: "5491128950748",
+};
+
+// Categorías en el orden en que se muestran
+window.CATEGORIAS = [
+  "Armas completas",
+  "Hojas",
+  "Cazoletas y empuñaduras",
+  "Pasantes y cables",
+  "Puntas y repuestos",
+  "Guantes",
+  "Protección",
+  "Medias",
+];
+
+// arma: e = espada, f = florete, s = sable
+// opc: corte (hombre/mujer), mano (diestro/zurdo), talle, grip (francesa/anatómica)
+window.PRODUCTOS = [
+  // Armas completas
+  { id: "espada-allstar", cat: "Armas completas", marca: "Allstar", nombre: "Espada eléctrica completa", eur: 97.7, arma: "e", img: "espada-allstar", opc: ["mano", "grip"], txt: "Hoja Allstar con punta, cazoleta y empuñadura. Para entrenar y torneos sin exigencia FIE." },
+  { id: "espada-pbt-stm", cat: "Armas completas", marca: "PBT", nombre: "Espada eléctrica completa StM", eur: 115.7, arma: "e", img: "espada-pbt-stm", opc: ["mano", "grip"], txt: "Hoja StM, armada y lista para usar." },
+  { id: "espada-pbt-vniti", cat: "Armas completas", marca: "PBT", nombre: "Espada FIE maraging completa VNiti", eur: 225.81, arma: "e", img: "espada-pbt-vniti", opc: ["mano", "grip"], txt: "Hoja maraging VNiti homologada FIE." },
+  { id: "espada-bf", cat: "Armas completas", marca: "BF", nombre: "Espada FIE maraging completa BF", eur: 260.2, arma: "e", img: "espada-bf", opc: ["mano", "grip"], txt: "Hoja maraging BF (Italia), homologada FIE." },
+  { id: "florete-ecostar", cat: "Armas completas", marca: "Allstar", nombre: "Florete eléctrico completo Ecostar", eur: 74.4, arma: "f", img: "florete-ecostar", opc: ["mano", "grip"], txt: "El florete eléctrico más económico de Allstar." },
+  { id: "florete-allstar", cat: "Armas completas", marca: "Allstar", nombre: "Florete eléctrico completo", eur: 85.3, arma: "f", img: "florete-allstar", opc: ["mano", "grip"], txt: "Hoja Allstar con punta, cazoleta y empuñadura." },
+  { id: "florete-bf", cat: "Armas completas", marca: "BF", nombre: "Florete FIE maraging completo BF", eur: 182.7, arma: "f", img: "florete-bf", opc: ["mano", "grip"], txt: "Hoja maraging BF, homologada FIE." },
+  { id: "sable-allstar-mec", cat: "Armas completas", marca: "Allstar", nombre: "Sable de entrenamiento (no eléctrico)", eur: 74.6, arma: "s", img: "sable-allstar-mec", opc: ["mano"], txt: "Sable mecánico para clase." },
+  { id: "sable-pbt-stm", cat: "Armas completas", marca: "PBT", nombre: "Sable eléctrico completo StM", eur: 108.2, arma: "s", img: "sable-pbt-stm", opc: ["mano"], txt: "Hoja Y StM, cazoleta eléctrica aislada." },
+  { id: "sable-bf", cat: "Armas completas", marca: "BF", nombre: "Sable FIE maraging completo BF", eur: 204.3, arma: "s", img: "sable-bf", opc: ["mano"], txt: "Hoja maraging BF, homologada FIE." },
+
+  // Hojas
+  { id: "hoja-espada-allstar", cat: "Hojas", marca: "Allstar", nombre: "Hoja de espada eléctrica", eur: 61.8, arma: "e", img: "hoja-espada-allstar", opc: [], txt: "Con cable y punta montados." },
+  { id: "hoja-espada-vniti", cat: "Hojas", marca: "PBT", nombre: "Hoja de espada FIE maraging VNiti", eur: 180.59, arma: "e", img: "hoja-espada-vniti", opc: [], txt: "Maraging homologada FIE, con punta." },
+  { id: "hoja-espada-bf", cat: "Hojas", marca: "BF", nombre: "Hoja de espada FIE maraging BF", eur: 221.8, arma: "e", img: "hoja-espada-bf", opc: [], txt: "Maraging homologada FIE, con punta." },
+  { id: "hoja-florete-allstar", cat: "Hojas", marca: "Allstar", nombre: "Hoja de florete eléctrica", eur: 57.4, arma: "f", img: "hoja-florete-allstar", opc: [], txt: "Con cable y punta montados." },
+  { id: "hoja-florete-bf", cat: "Hojas", marca: "BF", nombre: "Hoja de florete FIE maraging BF", eur: 153.8, arma: "f", img: "hoja-florete-bf", opc: [], txt: "Maraging homologada FIE, con punta." },
+  { id: "hoja-sable-allstar", cat: "Hojas", marca: "Allstar", nombre: "Hoja de sable", eur: 42, arma: "s", img: "hoja-sable-allstar", opc: [], txt: "Hoja de sable estándar." },
+  { id: "hoja-sable-bf", cat: "Hojas", marca: "BF", nombre: "Hoja de sable FIE maraging BF", eur: 158.7, arma: "s", img: "hoja-sable-bf", opc: [], txt: "Maraging homologada FIE." },
+
+  // Cazoletas y empuñaduras
+  { id: "cazoleta-espada", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Cazoleta de espada", eur: 11, arma: "e", img: "cazoleta-espada", opc: [], txt: "Aluminio, medida reglamentaria." },
+  { id: "cazoleta-espada-titanio", cat: "Cazoletas y empuñaduras", marca: "PBT", nombre: "Cazoleta de espada aluminio-titanio", eur: 17.78, arma: "e", img: "cazoleta-espada-titanio", opc: [], txt: "Aleación con titanio de 1,5 mm, más resistente a los golpes." },
+  { id: "cazoleta-florete", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Cazoleta de florete Inox", eur: 7.5, arma: "f", img: "cazoleta-florete", opc: [], txt: "Acero inoxidable." },
+  { id: "cazoleta-sable", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Cazoleta de sable eléctrica", eur: 34, arma: "s", img: "cazoleta-sable", opc: [], txt: "Alu-Extra aislada, con enchufe." },
+  { id: "empunadura-francesa", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Empuñadura francesa", eur: 4, arma: "ef", img: "empunadura-francesa", opc: ["mano"], txt: "Francesa estándar con goma." },
+  { id: "empunadura-cuero", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Empuñadura francesa de cuero", eur: 19, arma: "ef", img: "empunadura-francesa-cuero", opc: ["mano"], txt: "Francesa forrada en cuero." },
+  { id: "empunadura-acore", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Empuñadura francesa A-Core", eur: 22, arma: "e", img: "empunadura-acore", opc: ["mano"], txt: "Con alma de aluminio, para espada." },
+  { id: "empunadura-visconti", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Empuñadura anatómica Visconti", eur: 8.5, arma: "ef", img: "empunadura-visconti", opc: ["mano"], txt: "Anatómica, sin aislar." },
+  { id: "empunadura-pbt", cat: "Cazoletas y empuñaduras", marca: "PBT", nombre: "Empuñadura anatómica extra liviana", eur: 18.16, arma: "ef", img: "empunadura-pbt", opc: ["mano"], txt: "Anatómica de aluminio liviano." },
+  { id: "mango-sable", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Mango de sable", eur: 4, arma: "s", img: "mango-sable", opc: [], txt: "Mango de goma para sable." },
+  { id: "pomo-espada", cat: "Cazoletas y empuñaduras", marca: "Allstar", nombre: "Pomo de espada", eur: 5, arma: "e", img: "pomo-espada", opc: [], txt: "Pomo para empuñadura francesa." },
+
+  // Pasantes y cables
+  { id: "pasante-espada", cat: "Pasantes y cables", marca: "Allstar", nombre: "Pasante de espada T2019", eur: 32, arma: "e", img: "pasante-espada", opc: [], txt: "Fichas transparentes, reglamento FIE." },
+  { id: "pasante-espada-pbt", cat: "Pasantes y cables", marca: "PBT", nombre: "Pasante de espada FIE transparente", eur: 26.67, arma: "e", img: "pasante-espada-pbt", opc: [], txt: "Fichas transparentes, reglamento FIE." },
+  { id: "pasante-florete-sable", cat: "Pasantes y cables", marca: "Allstar", nombre: "Pasante de florete y sable T2019", eur: 32, arma: "fs", img: "pasante-florete-sable", opc: [], txt: "Con pinza cocodrilo para el lamé." },
+  { id: "pasante-florete-pbt", cat: "Pasantes y cables", marca: "PBT", nombre: "Pasante de florete y sable FIE transparente", eur: 26.67, arma: "fs", img: "pasante-florete-pbt", opc: [], txt: "Con pinza cocodrilo para el lamé." },
+  { id: "cable-careta", cat: "Pasantes y cables", marca: "Allstar", nombre: "Cable de careta", eur: 6, arma: "fs", img: "cable-careta", opc: [], txt: "Une la careta con el lamé." },
+
+  // Puntas y repuestos
+  { id: "punta-espada", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Punta de espada", eur: 8.5, arma: "e", img: "punta-espada", opc: [], txt: "Punta alemana completa." },
+  { id: "punta-espada-titanio", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Punta de espada de titanio", eur: 19.5, arma: "e", img: "punta-espada-titanio", opc: [], txt: "Cuerpo de titanio, más duradero." },
+  { id: "punta-florete", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Punta de florete", eur: 8.7, arma: "f", img: "punta-florete", opc: [], txt: "Punta completa de florete." },
+  { id: "tornillos-espada", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Tornillos de punta (x10)", eur: 3, arma: "ef", img: "tornillos-espada", opc: [], txt: "Tornillos de repuesto para la punta." },
+  { id: "resortes-espada", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Resortes de contacto (x10)", eur: 3, arma: "e", img: "resortes-espada", opc: [], txt: "Para la punta de espada." },
+  { id: "llave-espada", cat: "Puntas y repuestos", marca: "Allstar", nombre: "Llave para punta de espada", eur: 7.5, arma: "e", img: "llave-espada", opc: [], txt: "Llave fija 6/7 mm para el cuerpo de la punta." },
+  { id: "cinta-tesa", cat: "Puntas y repuestos", marca: "Tesa", nombre: "Cinta aislante Tesa", eur: 4.5, arma: "efs", img: "cinta-tesa", opc: [], txt: "Rollo de 2,75 m, para aislar la hoja." },
+
+  // Guantes
+  { id: "guante-ecoline", cat: "Guantes", marca: "Allstar", nombre: "Guante Ecoline", eur: 20, arma: "ef", img: "guante-ecoline", opc: ["mano", "talle"], txt: "Guante de entrenamiento." },
+  { id: "guante-pbt-antislip", cat: "Guantes", marca: "PBT", nombre: "Guante antideslizante", eur: 26.3, arma: "ef", img: "guante-pbt-antislip", opc: ["mano", "talle"], txt: "Palma antideslizante, lavable." },
+  { id: "guante-combi", cat: "Guantes", marca: "Allstar", nombre: "Guante Combi", eur: 29, arma: "ef", img: "guante-combi", opc: ["mano", "talle"], txt: "Lavable, para espada y florete." },
+  { id: "guante-gripstar", cat: "Guantes", marca: "Allstar", nombre: "Guante Gripstar", eur: 35.5, arma: "ef", img: "guante-gripstar", opc: ["mano", "talle"], txt: "Palma con grip." },
+  { id: "guante-pbt-800", cat: "Guantes", marca: "PBT", nombre: "Guante FIE 800N", eur: 44, arma: "ef", img: "guante-pbt-800", opc: ["mano", "talle"], txt: "Homologado FIE, lavable." },
+  { id: "guante-pbt-sable", cat: "Guantes", marca: "PBT", nombre: "Guante eléctrico de sable FIE 800N", eur: 51.5, arma: "s", img: "guante-pbt-sable", opc: ["mano", "talle"], txt: "Manga conductora, homologado FIE." },
+  { id: "guante-sable", cat: "Guantes", marca: "Allstar", nombre: "Guante eléctrico de sable 800N", eur: 55, arma: "s", img: "guante-sable", opc: ["mano", "talle"], txt: "Manga conductora, homologado FIE." },
+
+  // Protección
+  { id: "peto-350", cat: "Protección", marca: "Allstar", nombre: "Peto 350N Ecoline", eur: 34, arma: "efs", img: "peto-ecoline", opc: ["corte", "mano", "talle"], txt: "Para entrenar y torneos sin exigencia FIE." },
+  { id: "peto-ecoline", cat: "Protección", marca: "Allstar", nombre: "Peto FIE 800N Ecoline", eur: 59, arma: "efs", img: "peto-ecoline", opc: ["corte", "mano", "talle"], txt: "Homologado FIE." },
+  { id: "peto-extralight", cat: "Protección", marca: "Allstar", nombre: "Peto FIE 800N ExtraLight", eur: 85, arma: "efs", img: "peto-extralight", opc: ["corte", "mano", "talle"], txt: "Homologado FIE, la versión más liviana." },
+  { id: "protector-mujer", cat: "Protección", marca: "Allstar", nombre: "Protector de pecho mujer", eur: 27.5, arma: "efs", img: "protector-mujer", opc: ["talle"], txt: "Protector rígido." },
+  { id: "protector-hombre", cat: "Protección", marca: "Allstar", nombre: "Protector de pecho hombre", eur: 27.5, arma: "efs", img: "protector-hombre", opc: ["talle"], txt: "Protector rígido." },
+
+  // Medias
+  { id: "medias-basic", cat: "Medias", marca: "Allstar", nombre: "Medias Basic", eur: 13.5, arma: "efs", img: "medias-basic", opc: ["talle"], txt: "Medias largas blancas." },
+  { id: "medias-pbt", cat: "Medias", marca: "PBT", nombre: "Medias Premium con protección", eur: 17.78, arma: "efs", img: "medias-pbt", opc: ["talle"], txt: "Con acolchado en la canilla." },
+  { id: "medias-protec", cat: "Medias", marca: "Allstar", nombre: "Medias ProTec", eur: 20, arma: "efs", img: "medias-protec", opc: ["talle"], txt: "Con refuerzo en la pierna adelantada." },
+];

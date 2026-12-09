@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipamiento de esgrima · Catálogo y precios</title>
+<meta name="description" content="Armas, hojas, cazoletas, pasantes, guantes, petos y repuestos Allstar, BF y PBT para espada, florete y sable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="wordmark" href="#top">Equipamiento de esgrima</a>
+    <button class="cart-btn" type="button" data-open-cart aria-controls="pedido">Pedido <span class="count" data-count>0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="catalog wrap" id="catalogo" aria-labelledby="cat-h">
+    <div class="catalog-head">
+      <h1 id="cat-h">Catálogo y precios</h1>
+      <div class="filter" role="group" aria-label="Filtrar por arma">
+        <button type="button" class="chip is-on" data-arma="" aria-pressed="true">Todas las armas</button>
+        <button type="button" class="chip" data-arma="e" aria-pressed="false">Espada</button>
+        <button type="button" class="chip" data-arma="f" aria-pressed="false">Florete</button>
+        <button type="button" class="chip" data-arma="s" aria-pressed="false">Sable</button>
+      </div>
+      <div class="filter filter-cat" role="group" aria-label="Filtrar por tipo de producto" data-cat-filter></div>
+    </div>
+    <div data-catalog></div>
+    <noscript><p>El catálogo necesita JavaScript. Escribí por WhatsApp al 11 2895-0748 para recibir la lista.</p></noscript>
+    <div class="other">
+      <p><strong>¿Buscás otro producto?</strong> Consultá por WhatsApp.</p>
+      <a class="btn btn-line" href="https://wa.me/5491128950748?text=Hola!%20Quer%C3%ADa%20consultar%20por%20un%20producto%20que%20no%20est%C3%A1%20en%20el%20cat%C3%A1logo%3A%20" target="_blank" rel="noopener">Consultar</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Equipamiento de esgrima</p>
+    <p><a href="https://wa.me/5491128950748" target="_blank" rel="noopener">WhatsApp 11 2895-0748</a></p>
+    <p class="muted">Imágenes de producto: Allstar y PBT.</p>
+  </div>
+</footer>
+
+<div class="cartbar" data-cartbar hidden>
+  <button type="button" data-open-cart aria-controls="pedido"><span data-cartbar-text>Pedido</span><strong data-cartbar-total></strong></button>
+</div>
+
+<div class="scrim" data-scrim hidden></div>
+<aside class="cart" id="pedido" aria-label="Pedido" aria-hidden="true">
+  <div class="cart-top">
+    <h2>Pedido</h2>
+    <button type="button" class="close" data-close-cart>Cerrar</button>
+  </div>
+  <ul class="cart-items" data-items></ul>
+  <p class="cart-empty" data-empty>No agregaste productos.</p>
+  <div class="cart-total">
+    <p>Total</p>
+    <p><strong data-total>US$ 0</strong><span data-total-ars></span></p>
+  </div>
+  <label class="field">Nombre
+    <input type="text" data-name autocomplete="name">
+  </label>
+  <a class="btn btn-wide" data-send href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+  <p class="cart-note">Se abre WhatsApp con el pedido escrito. No se cobra nada en este sitio.</p>
+</aside>
+
+<script src="productos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
