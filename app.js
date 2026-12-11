@@ -25,7 +25,8 @@
     return out.join("");
   };
   for (const g of GRUPOS) {
-    const items = P.filter((p) => p.cat === g);
+    const ord = (a) => "efs".indexOf(a[0]) + (a.length > 1 ? 3 : 0);
+    const items = P.filter((p) => p.cat === g).sort((a, b) => ord(a.arma) - ord(b.arma) || a.eur - b.eur);
     if (!items.length) continue;
     const sec = document.createElement("section");
     sec.className = "group";
@@ -39,7 +40,7 @@
             <h4>${p.nombre}${fieTag(p)}</h4>
             <p class="armas">${armasTxt(p.arma)}</p>
             <p class="item-txt">${p.txt}</p>
-            <p class="price">${usd(precio(p.eur))}${T.MOSTRAR_GANANCIA ? `<span class="gain">Costo ${usd(costo(p.eur))} · ganancia ${usd(ganancia(p.eur))}</span>` : ""}</p>
+            <p class="price">${usd(precio(p.eur))}${T.MOSTRAR_GANANCIA ? `<span class="gain">Costo ${usd(costo(p.eur))} en ${p.donde} · ganancia ${usd(ganancia(p.eur))}</span>` : ""}</p>
             ${p.opc.length ? `<div class="opts">${opcHTML(p)}</div>` : ""}
             <button type="button" class="add" data-add>Agregar al pedido</button>
           </div>
