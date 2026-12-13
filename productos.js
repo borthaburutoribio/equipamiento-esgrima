@@ -4,7 +4,7 @@
 // Para cambiar todos los precios: tocá EUR_USD (cotización) o MARGEN.
 window.TIENDA = {
   EUR_USD: 1.13,      // dólares por euro
-  MARGEN: 0.10,       // 10% sobre el precio de lista
+  MARGEN: 0.18,       // 18% sobre el costo
   WHATSAPP: "5491128950748",
   MOSTRAR_GANANCIA: true, // poner false antes de lanzar
 };
