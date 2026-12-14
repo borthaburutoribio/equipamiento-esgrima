@@ -26,20 +26,21 @@
   };
   for (const g of GRUPOS) {
     const ord = (a) => "efs".indexOf(a[0]) + (a.length > 1 ? 3 : 0);
-    const items = P.filter((p) => p.cat === g).sort((a, b) => ord(a.arma) - ord(b.arma) || a.eur - b.eur);
+    const subN = (p) => p.sub ? window.SUBGRUPOS.indexOf(p.sub) : 0;
+    const items = P.filter((p) => p.cat === g).sort((a, b) => subN(a) - subN(b) || ord(a.arma) - ord(b.arma) || a.eur - b.eur);
     if (!items.length) continue;
     const sec = document.createElement("section");
     sec.className = "group";
     sec.dataset.cat = g;
     sec.innerHTML = `<h3 class="group-h">${g}</h3>
-      <ul class="grid">${items.map((p) => `
-        <li class="item" data-id="${p.id}" data-arma="${p.arma}">
+      <ul class="grid">${items.map((p, i) => `${p.sub && p.sub !== items[i - 1]?.sub ? `<li class="sub-h" data-sub="${p.sub}"><h4>${p.sub}</h4></li>` : ""}
+        <li class="item" data-id="${p.id}" data-arma="${p.arma}"${p.sub ? ` data-sub="${p.sub}"` : ""}>
           <div class="item-img"><img src="img/${p.img}.jpg" alt="${conMarca(p)}" width="800" height="800" loading="lazy"></div>
           <div class="item-body">
             <p class="marca">${p.marca}</p>
             <h4>${p.nombre}${fieTag(p)}</h4>
             <p class="armas">${armasTxt(p.arma)}</p>
-            <p class="item-txt">${p.txt}</p>
+            ${p.txt ? `<p class="item-txt">${p.txt}</p>` : ""}
             <p class="price">${usd(precio(p.eur))}${T.MOSTRAR_GANANCIA ? `<span class="gain">Costo ${usd(costo(p.eur))} en ${p.donde} · ganancia ${usd(ganancia(p.eur))}</span>` : ""}</p>
             ${p.opc.length ? `<div class="opts">${opcHTML(p)}</div>` : ""}
             <button type="button" class="add" data-add>Agregar al pedido</button>
@@ -54,6 +55,7 @@
   const filtro = { arma: "", cat: "" };
   function aplicar() {
     $$(".item").forEach((it) => it.classList.toggle("is-hidden", !!filtro.arma && !it.dataset.arma.includes(filtro.arma)));
+    $$(".sub-h").forEach((h) => h.classList.toggle("is-hidden", !$(`.item[data-sub="${h.dataset.sub}"]:not(.is-hidden)`)));
     $$(".group").forEach((g) => g.classList.toggle("is-hidden", (!!filtro.cat && g.dataset.cat !== filtro.cat) || !$$(".item:not(.is-hidden)", g).length));
   }
   $$(".chip").forEach((c) => c.addEventListener("click", () => {

@@ -10,6 +10,8 @@ window.TIENDA = {
 };
 
 // Categorías en el orden en que se muestran
+// Orden de los subgrupos dentro de Hojas.
+window.SUBGRUPOS = ["FIE completas", "FIE solas, sin cable ni punta", "No FIE completas", "No FIE solas, sin cable ni punta"];
 window.CATEGORIAS = [
   "Hojas",
   "Armas completas",
@@ -27,16 +29,21 @@ window.CATEGORIAS = [
 // opc: corte (hombre/mujer), mano (diestro/zurdo), talle, grip (francesa/anatómica)
 window.PRODUCTOS = [
   // Hojas
-  { id: "hoja-espada-stm", cat: "Hojas", marca: "StM", donde: "Grant", nombre: "Hoja de espada eléctrica StM", fie: false, eur: 57, arma: "e", img: "hoja-espada-stm", opc: [], txt: "Con cable y punta montados." },
-  { id: "hoja-florete-stm", cat: "Hojas", marca: "StM", donde: "Grant", nombre: "Hoja de florete eléctrica StM", fie: false, eur: 56, arma: "f", img: "hoja-florete-stm", opc: [], txt: "Con cable y punta montados." },
-  { id: "hoja-sable-stm", cat: "Hojas", marca: "StM", donde: "Grant", nombre: "Hoja de sable StM", fie: false, eur: 40, arma: "s", img: "hoja-sable-stm", opc: [], txt: "Hoja Y estándar." },
-  { id: "hoja-espada-allstar", cat: "Hojas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de espada eléctrica", fie: false, eur: 61.8, arma: "e", img: "hoja-espada-allstar", opc: [], txt: "Con cable y punta montados." },
-  { id: "hoja-espada-vniti", cat: "Hojas", marca: "PBT", donde: "Grant", nombre: "Hoja de espada maraging VNiti", fie: true, eur: 142, arma: "e", img: "hoja-espada-vniti", opc: [], txt: "Maraging homologada FIE, con punta." },
-  { id: "hoja-espada-bf", cat: "Hojas", marca: "BF", donde: "Grant", nombre: "Hoja de espada maraging BF", fie: true, eur: 171, arma: "e", img: "hoja-espada-bf", opc: [], txt: "Maraging homologada FIE, con punta." },
-  { id: "hoja-florete-allstar", cat: "Hojas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de florete eléctrica", fie: false, eur: 57.4, arma: "f", img: "hoja-florete-allstar", opc: [], txt: "Con cable y punta montados." },
-  { id: "hoja-florete-bf", cat: "Hojas", marca: "BF", donde: "Grant", nombre: "Hoja de florete maraging BF", fie: true, eur: 126, arma: "f", img: "hoja-florete-bf", opc: [], txt: "Maraging homologada FIE, con punta." },
-  { id: "hoja-sable-allstar", cat: "Hojas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de sable", fie: false, eur: 42, arma: "s", img: "hoja-sable-allstar", opc: [], txt: "Hoja de sable estándar." },
-  { id: "hoja-sable-bf", cat: "Hojas", marca: "BF", donde: "Grant", nombre: "Hoja de sable maraging BF", fie: true, eur: 126, arma: "s", img: "hoja-sable-bf", opc: [], txt: "Maraging homologada FIE." },
+  { id: "hoja-espada-vniti", cat: "Hojas", sub: "FIE completas", marca: "VNiti", donde: "Grant", nombre: "Hoja de espada VNiti (completa: con cable y punta)", fie: true, eur: 142, arma: "e", img: "hoja-espada-vniti", opc: [], txt: "" },
+  { id: "hoja-espada-bf", cat: "Hojas", sub: "FIE completas", marca: "BF", donde: "Grant", nombre: "Hoja de espada BF (completa: con cable y punta)", fie: true, eur: 171, arma: "e", img: "hoja-espada-bf", opc: [], txt: "" },
+  { id: "hoja-florete-bf", cat: "Hojas", sub: "FIE completas", marca: "BF", donde: "Grant", nombre: "Hoja de florete BF (completa: con cable y punta)", fie: true, eur: 126, arma: "f", img: "hoja-florete-bf", opc: [], txt: "" },
+  { id: "hoja-sable-bf", cat: "Hojas", sub: "FIE completas", marca: "BF", donde: "Grant", nombre: "Hoja de sable BF (completa: el sable no lleva cable ni punta)", fie: true, eur: 126, arma: "s", img: "hoja-sable-bf", opc: [], txt: "" },
+  { id: "hoja-espada-vniti-sola", cat: "Hojas", sub: "FIE solas, sin cable ni punta", marca: "VNiti", donde: "Grant", nombre: "Hoja de espada VNiti (sola: sin cable ni punta)", fie: true, eur: 124, arma: "e", img: "hoja-espada-vniti-sola", opc: [], txt: "" },
+  { id: "hoja-espada-bf-sola", cat: "Hojas", sub: "FIE solas, sin cable ni punta", marca: "BF", donde: "Grant", nombre: "Hoja de espada BF (sola: sin cable ni punta)", fie: true, eur: 153, arma: "e", img: "hoja-espada-bf-sola", opc: [], txt: "" },
+  { id: "hoja-florete-bf-sola", cat: "Hojas", sub: "FIE solas, sin cable ni punta", marca: "BF", donde: "Grant", nombre: "Hoja de florete BF (sola: sin cable ni punta)", fie: true, eur: 112, arma: "f", img: "hoja-florete-bf-sola", opc: [], txt: "" },
+  { id: "hoja-espada-stm", cat: "Hojas", sub: "No FIE completas", marca: "StM", donde: "Grant", nombre: "Hoja de espada StM (completa: con cable y punta)", fie: false, eur: 57, arma: "e", img: "hoja-espada-stm", opc: [], txt: "" },
+  { id: "hoja-espada-allstar", cat: "Hojas", sub: "No FIE completas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de espada Allstar (completa: con cable y punta)", fie: false, eur: 61.8, arma: "e", img: "hoja-espada-allstar", opc: [], txt: "" },
+  { id: "hoja-florete-stm", cat: "Hojas", sub: "No FIE completas", marca: "StM", donde: "Grant", nombre: "Hoja de florete StM (completa: con cable y punta)", fie: false, eur: 56, arma: "f", img: "hoja-florete-stm", opc: [], txt: "" },
+  { id: "hoja-florete-allstar", cat: "Hojas", sub: "No FIE completas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de florete Allstar (completa: con cable y punta)", fie: false, eur: 57.4, arma: "f", img: "hoja-florete-allstar", opc: [], txt: "" },
+  { id: "hoja-sable-stm", cat: "Hojas", sub: "No FIE completas", marca: "StM", donde: "Grant", nombre: "Hoja de sable StM (completa: el sable no lleva cable ni punta)", fie: false, eur: 40, arma: "s", img: "hoja-sable-stm", opc: [], txt: "" },
+  { id: "hoja-sable-allstar", cat: "Hojas", sub: "No FIE completas", marca: "Allstar", donde: "Allstar", nombre: "Hoja de sable Allstar (completa: el sable no lleva cable ni punta)", fie: false, eur: 42, arma: "s", img: "hoja-sable-allstar", opc: [], txt: "" },
+  { id: "hoja-espada-stm-sola", cat: "Hojas", sub: "No FIE solas, sin cable ni punta", marca: "StM", donde: "Grant", nombre: "Hoja de espada StM (sola: sin cable ni punta)", fie: false, eur: 40, arma: "e", img: "hoja-espada-stm-sola", opc: [], txt: "" },
+  { id: "hoja-florete-stm-sola", cat: "Hojas", sub: "No FIE solas, sin cable ni punta", marca: "StM", donde: "Grant", nombre: "Hoja de florete StM (sola: sin cable ni punta)", fie: false, eur: 38, arma: "f", img: "hoja-florete-stm-sola", opc: [], txt: "" },
 
   // Armas completas
   { id: "espada-allstar", cat: "Armas completas", marca: "Allstar", donde: "Allstar", nombre: "Espada eléctrica completa", fie: false, eur: 97.7, arma: "e", img: "espada-allstar", opc: ["mano", "grip"], txt: "Hoja Allstar con punta, cazoleta y empuñadura. Para entrenar y torneos sin exigencia FIE." },
